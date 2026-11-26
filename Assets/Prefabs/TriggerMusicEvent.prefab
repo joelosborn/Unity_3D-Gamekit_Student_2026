@@ -47,11 +47,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicTrigger
   eventRef:
     Guid:
-      Data1: 991839956
-      Data2: 1165975373
-      Data3: 141287578
-      Data4: -1521593748
-    Path: event:/New Event
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!65 &6361558060719871685
 BoxCollider:
   m_ObjectHideFlags: 0
