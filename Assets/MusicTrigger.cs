@@ -18,10 +18,8 @@ public class MusicTrigger : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
-        // Play the current event
-        // and attach play it FROM this GameObject
-        RuntimeManager.PlayOneShotAttached(eventRef, gameObject);
-
+        AudioManager.SetParameter("Progress");
+        eventInstance.start();
     }
 
     // Update is called once per frame

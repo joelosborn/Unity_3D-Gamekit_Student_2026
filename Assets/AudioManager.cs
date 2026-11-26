@@ -3,7 +3,7 @@ using FMOD.Studio;
 using FMODUnity;
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager instance { get; private set; }
+    public static AudioManager Instance { get; private set; }
     
     [SerializeField] private EventReference musicEvent;
     
@@ -11,7 +11,7 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        if  (instance != null) && instance != this)
+        if  (Instance != null) && Instance != this)
         {
             Destroy(gameObject);
             return;
@@ -45,7 +45,7 @@ public class AudioManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (instance == this)
+        if (Instance == this)
         {
             StopMusic(false);
         }
