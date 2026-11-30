@@ -1,55 +1,30 @@
 using UnityEngine;
-using FMOD.Studio;
-using FMODUnity;
+
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager Instance { get; private set; }
-    
-    [SerializeField] private EventReference musicEvent;
-    
-    private EventInstance musicInstance;
+    public static AudioManager instance;
 
-    private void Awake()
+    void Awake()
     {
-        if  (Instance != null) && Instance != this)
+        if ((instance != null) && (instance != this))
         {
             Destroy(gameObject);
-            return;
         }
-
-        DontDestroyOnLoad(gameObject);
-    }
-    
-    public void StartMusic()
-    {
-        if (musicInstance.isValid()) return;
-        
-        musicInstance = RuntimeManager.CreateInstance(musicEvent);
-        musicInstance.start();
-
-    }
-
-    public void SetParameter(string parameterName, float value)
-    {
-        if (!musicInstance.isValid()) return;
-        musicInstance.setParameterByName(parameterName, value);
-    }
-
-    public void StopMusic(bool allowFadeOut = true)
-    {
-        if (!musicInstance.isValid()) return;
-        musicInstance.stop(allowFadeOut) FMOD.Studio.STOP_MODE.ALLOWFADEOUT : FMOD.Studio.STOP_MODE.IMMEDIATE);
-        musicInstance.release();
-        musicInstance.clearHandle();
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this)
+        else if (instance == null || instance != this)
         {
-            StopMusic(false);
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
     }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
 
-  
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
 }
