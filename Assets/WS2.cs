@@ -36,4 +36,9 @@ public class WS2 : MonoBehaviour
         ourEvent.getPlaybackState(out PLAYBACK_STATE state);
         return state;
     }
+    
+    public void PrintDebugMessage(string message)
+    {
+        Debug.Log(message + " from " + gameObject.name);
+    }
 }
