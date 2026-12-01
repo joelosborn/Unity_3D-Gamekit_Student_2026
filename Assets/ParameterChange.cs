@@ -1,6 +1,8 @@
 using UnityEngine;
+using FMOD.Studio;
+using FMODUnity;
 
-public class ParamterChange : MonoBehaviour
+public class ParameterChange : MonoBehaviour
 {
     private EventInstance parameterInstance;
     public EventReference  parameterRef;
@@ -22,6 +24,15 @@ public class ParamterChange : MonoBehaviour
         {
             RuntimeManager.StudioSystem.setParameterByName("Progress", 2f);
             parameterInstance.setParameterByName("Progress", 2f);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.tag == "Player")
+        {
+            RuntimeManager.StudioSystem.setParameterByName("Progress", 0f);
+            parameterInstance.setParameterByName("Progress", 0f);
         }
     }
 }

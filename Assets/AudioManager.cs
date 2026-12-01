@@ -14,8 +14,7 @@ public class AudioManager : MonoBehaviour
     
     private Coroutine combatCoroutine;
     
-    public EventReference parameterRef;
-    private EventInstance parameterInstance;
+
 
     void Awake()
     {
