@@ -1,6 +1,7 @@
 using System.Collections;
 using FMODUnity;
 using FMOD.Studio;
+using Gamekit3D;
 using UnityEngine;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
@@ -14,6 +15,18 @@ public class AudioManager : MonoBehaviour
     
     private Coroutine combatCoroutine;
     
+    public EventReference indoorMusicRef;
+    private EventInstance indoorMusicInstance;
+
+    public EventReference onDeathStingerRef;
+    private EventInstance onDeathStingerInstance;
+    
+    public EventReference outdoorMusicRef;
+    private EventInstance outdoorMusicInstance;
+    
+  
+    
+    
 
 
     void Awake()
@@ -22,7 +35,7 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        else if (instance == null || instance != this)
+        else if (instance == null || instance == this)
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
@@ -32,6 +45,9 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         combatInstance = RuntimeManager.CreateInstance(combatRef);
+        indoorMusicInstance = RuntimeManager.CreateInstance(indoorMusicRef);
+        outdoorMusicInstance = RuntimeManager.CreateInstance(outdoorMusicRef);
+        //IndoorMusic();
     }
 
     // Update is called once per frame
@@ -65,7 +81,18 @@ public class AudioManager : MonoBehaviour
         yield return new WaitForSeconds(3f);
         combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
-    } 
+    }
+
+    public void IndoorMusic()
+    {
+        indoorMusicInstance.start();
+    }
+
+    public void OutdoorMusic()
+    {
+        outdoorMusicInstance.start();
+    }
+    
     
     
 
