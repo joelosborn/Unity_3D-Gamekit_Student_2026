@@ -35,7 +35,9 @@ public class MusicTrigger2 : MonoBehaviour
     {
         if (other.tag == "Player")
         {
+            
             AudioManager.instance.OutdoorMusic();
+            
         }
 
     }
