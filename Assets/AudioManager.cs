@@ -85,6 +85,7 @@ public class AudioManager : MonoBehaviour
 
     public void IndoorMusic()
     {
+        //Outdoor music stops and Indoor music starts
         outdoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
         indoorMusicInstance.start();
     }
