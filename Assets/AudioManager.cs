@@ -3,6 +3,7 @@ using FMODUnity;
 using FMOD.Studio;
 using Gamekit3D;
 using UnityEngine;
+using UnityEngine.ProBuilder.MeshOperations;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class AudioManager : MonoBehaviour
@@ -10,6 +11,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance;
     
     private bool inCombat = false;
+    private bool isAlive = true;
     public EventReference combatRef;
     private EventInstance combatInstance;
     
@@ -23,6 +25,8 @@ public class AudioManager : MonoBehaviour
     
     public EventReference outdoorMusicRef;
     private EventInstance outdoorMusicInstance;
+
+    private EventInstance combatParameter;
     
   
     
@@ -44,9 +48,12 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // creating instances at start
         combatInstance = RuntimeManager.CreateInstance(combatRef);
         indoorMusicInstance = RuntimeManager.CreateInstance(indoorMusicRef);
         outdoorMusicInstance = RuntimeManager.CreateInstance(outdoorMusicRef);
+        onDeathStingerInstance = RuntimeManager.CreateInstance(onDeathStingerRef);
+        
         //IndoorMusic();
     }
 
@@ -63,7 +70,8 @@ public class AudioManager : MonoBehaviour
         if (inCombat == false)
         {
             inCombat = true;
-            combatInstance.start();
+            RuntimeManager.StudioSystem.setParameterByName("Combat", 1f);
+            combatInstance.setParameterByName("Combat", 1f);
             combatCoroutine = StartCoroutine(CombatCoroutine());
 
         }
@@ -72,14 +80,18 @@ public class AudioManager : MonoBehaviour
             {
                 StopCoroutine(combatCoroutine);
                 combatCoroutine = StartCoroutine(CombatCoroutine());
+                //RuntimeManager.StudioSystem.setParameterByName("Combat", 0f);
+                //combatInstance.setParameterByName("Combat", 0f);
             }
         }
     }
 
     private IEnumerator CombatCoroutine()
     {
-        yield return new WaitForSeconds(3f);
-        combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        yield return new WaitForSeconds(2f);
+        //combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        RuntimeManager.StudioSystem.setParameterByName("Combat", 0f);
+        combatInstance.setParameterByName("Combat", 0f);
         inCombat = false;
     }
 
@@ -95,9 +107,19 @@ public class AudioManager : MonoBehaviour
         indoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
         outdoorMusicInstance.start();
     }
-    
-    
-    
+
+
+    //public void onDeathStinger()
+    {
+        //if (tag == "Player") != isAlive
+        {
+            //onDeathStingerInstance.start();
+        }
+        //else if(tag == "Player") = isAlive
+            {
+              //onDeathStingerInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            }
+    }
 
 
 }
