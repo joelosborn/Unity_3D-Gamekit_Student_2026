@@ -21,6 +21,11 @@ namespace Gamekit3D
                 return;
 
             controller.SetCheckpoint(this);
+
+            if (other.tag == "Player")
+            {
+                AudioManager.instance.CheckPointStinger();
+            }
         }
 
         void OnDrawGizmos()

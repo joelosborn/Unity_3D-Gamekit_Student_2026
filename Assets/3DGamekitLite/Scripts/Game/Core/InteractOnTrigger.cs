@@ -26,6 +26,8 @@ namespace Gamekit3D
             {
                 ExecuteOnEnter(other);
             }
+            
+            AudioManager.instance.CheckPointStinger();
         }
 
         protected virtual void ExecuteOnEnter(Collider other)

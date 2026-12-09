@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 namespace Gamekit3D
 {
     [RequireComponent(typeof(Damageable))]
@@ -9,6 +10,9 @@ namespace Gamekit3D
         private DataSettings dataSettings = new DataSettings();
 
         private Damageable damageable;
+
+        //private EventReference deathStinger;
+        private bool isDead;
 
         private void Awake()
         {
@@ -57,4 +61,11 @@ namespace Gamekit3D
             }
         }
     }
+    
+   
+        
+            
+        
+        
+       
 }

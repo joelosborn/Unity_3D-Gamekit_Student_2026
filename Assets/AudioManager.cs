@@ -11,7 +11,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance;
     
     private bool inCombat = false;
-    private bool isAlive = true;
+    
     public EventReference combatRef;
     private EventInstance combatInstance;
     
@@ -27,6 +27,9 @@ public class AudioManager : MonoBehaviour
     private EventInstance outdoorMusicInstance;
 
     private EventInstance combatParameter;
+
+    private EventInstance checkPointStinger;
+    public EventReference checkPointStingerRef;
     
   
     
@@ -53,6 +56,7 @@ public class AudioManager : MonoBehaviour
         indoorMusicInstance = RuntimeManager.CreateInstance(indoorMusicRef);
         outdoorMusicInstance = RuntimeManager.CreateInstance(outdoorMusicRef);
         onDeathStingerInstance = RuntimeManager.CreateInstance(onDeathStingerRef);
+        checkPointStinger = RuntimeManager.CreateInstance(checkPointStingerRef);
         
         //IndoorMusic();
     }
@@ -109,17 +113,11 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    //public void onDeathStinger()
+    public void CheckPointStinger()
     {
-        //if (tag == "Player") != isAlive
-        {
-            //onDeathStingerInstance.start();
-        }
-        //else if(tag == "Player") = isAlive
-            {
-              //onDeathStingerInstance.stop(STOP_MODE.ALLOWFADEOUT);
-            }
+        checkPointStinger.start();
     }
 
+  
 
 }
