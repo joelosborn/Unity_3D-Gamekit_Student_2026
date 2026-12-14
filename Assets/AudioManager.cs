@@ -19,7 +19,7 @@ public class AudioManager : MonoBehaviour
     
     public EventReference indoorMusicRef;
     private EventInstance indoorMusicInstance;
-
+   
     public EventReference onDeathStingerRef;
     private EventInstance onDeathStingerInstance;
     
@@ -115,9 +115,14 @@ public class AudioManager : MonoBehaviour
 
     public void CheckPointStinger()
     {
-        checkPointStinger.start();
+        RuntimeManager.PlayOneShot(checkPointStingerRef);
     }
 
+
+    public void onDeathStinger()
+    {
+        RuntimeManager.PlayOneShot(onDeathStingerRef);
+    }
   
 
 }
