@@ -30,6 +30,13 @@ public class AudioManager : MonoBehaviour
 
     private EventInstance checkPointStinger;
     public EventReference checkPointStingerRef;
+
+    public EventReference bossRef;
+    private EventInstance bossInstance;
+
+    [Header("Boss")] 
+    public int bossStageValue;
+    public string bossParamName;
     
   
     
@@ -57,6 +64,12 @@ public class AudioManager : MonoBehaviour
         outdoorMusicInstance = RuntimeManager.CreateInstance(outdoorMusicRef);
         onDeathStingerInstance = RuntimeManager.CreateInstance(onDeathStingerRef);
         checkPointStinger = RuntimeManager.CreateInstance(checkPointStingerRef);
+        bossInstance = RuntimeManager.CreateInstance(bossRef);
+
+        //if (new PLAYBACK_STATE() == PLAYBACK_STATE.PLAYING)
+        {
+            //EventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
         
         //IndoorMusic();
     }
@@ -122,7 +135,30 @@ public class AudioManager : MonoBehaviour
     public void onDeathStinger()
     {
         RuntimeManager.PlayOneShot(onDeathStingerRef);
+        GameObject boss = GameObject.Find("Grenadier");
+        if (boss != null)
+        { 
+            boss.GetComponentInChildren<Damageable>().ResetDamage();
+        }
+        Debug.Log("boss" + boss);
     }
-  
 
+    public void PlayBoss()
+    {
+        //play boss music variable
+        bossInstance.start();
+    }
+    
+    public void IncrementBossStage()
+    {
+       bossStageValue++;
+       bossInstance.setParameterByName(bossParamName, bossStageValue);
+    }
+    
+    //reset bossStageValue
+
+    public void ResetBossStageValue()
+    {
+        bossStageValue = 0;
+    }
 }

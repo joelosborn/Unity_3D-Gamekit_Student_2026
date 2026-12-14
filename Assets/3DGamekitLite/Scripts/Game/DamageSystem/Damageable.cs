@@ -102,14 +102,10 @@ namespace Gamekit3D
             isInvulnerable = true;
             currentHitPoints -= data.amount;
 
-            if (currentHitPoints <= 0)
-            {
+            if (currentHitPoints <= 0) 
                 schedule += OnDeath.Invoke; //This avoid race condition when objects kill each other.
-                if (gameObject.CompareTag("Player"))
-                {
-                    AudioManager.instance.onDeathStinger();
-                }
-            }
+            
+            
                 
             else
                 OnReceiveDamage.Invoke();
