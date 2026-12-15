@@ -8,7 +8,6 @@ public class TriggerBossMusic : MonoBehaviour
         if (other.tag == "Player")
         {
             AudioManager.instance.PlayBoss();
-            
         }
             
     }

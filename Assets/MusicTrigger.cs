@@ -1,46 +1,44 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using FMOD.Studio;
 using FMODUnity;
 using Gamekit3D;
 
+public enum ChooseEvent
+{
+    Indoor,
+    Outdoor,
+    Boss,
+}
+
+public enum EventState
+{
+    Play,
+    Stop,
+    SetParameter,
+}
 
 public class MusicTrigger : MonoBehaviour
 {
- 
-    public EventReference eventRef;
-    private EventInstance eventInstance;
-
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
-    {
-        eventInstance = RuntimeManager.CreateInstance(eventRef);
-        
-        eventInstance.getPlaybackState(out PLAYBACK_STATE state);
-
-        if (state == PLAYBACK_STATE.PLAYING)
-        {
-            eventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-        
-        
-    }
+    public ChooseEvent eventChoice;
+    public EventState eventState;
+    public int parameterValue;
     
-
-
-    // Update is called once per frame
-    void Update()
+    public void OnTriggerEnter (Collider other)
     {
-        
-    }
-    
-    private void OnTriggerEnter (Collider other)
-    {
-        if (other.tag == "Player")
+        if (other.tag == "Player" && eventChoice  == ChooseEvent.Indoor)
         {
             AudioManager.instance.IndoorMusic();
         }
-
+        else if (other.tag == "Player" && eventChoice == ChooseEvent.Outdoor)
+        {
+            AudioManager.instance.OutdoorMusic();
+        }
+      
+            
+       
     }
 
     private void OnTriggerExit(Collider other)
