@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 8643772851490179047}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.6, y: 0, z: -5.9}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -45,13 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb28cfacc48724de0910b30c52843975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicTrigger
-  eventRef:
-    Guid:
-      Data1: -1250920913
-      Data2: 1258503919
-      Data3: 1173620383
-      Data4: -601489210
-    Path: event:/Indoor
+  eventChoice: 0
+  eventState: 0
+  parameterValue: 0
 --- !u!65 &2929811640981219833
 BoxCollider:
   m_ObjectHideFlags: 0

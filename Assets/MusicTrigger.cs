@@ -9,7 +9,7 @@ public enum ChooseEvent
 {
     Indoor,
     Outdoor,
-    Boss,
+   
 }
 
 public enum EventState
@@ -24,7 +24,8 @@ public class MusicTrigger : MonoBehaviour
     
     public ChooseEvent eventChoice;
     public EventState eventState;
-    public int parameterValue;
+    public float parameterValue;
+    [ParamRef] public string parameterName;
     
     public void OnTriggerEnter (Collider other)
     {
@@ -35,6 +36,10 @@ public class MusicTrigger : MonoBehaviour
         else if (other.tag == "Player" && eventChoice == ChooseEvent.Outdoor)
         {
             AudioManager.instance.OutdoorMusic();
+        }
+        else if (other.tag == "Player" && eventState == EventState.SetParameter)
+        {
+            RuntimeManager.StudioSystem.setParameterByName("Progress", parameterValue);
         }
       
             

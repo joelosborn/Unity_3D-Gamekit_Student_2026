@@ -38,6 +38,8 @@ public class AudioManager : MonoBehaviour
     public int bossStageValue;
     public string bossParamName;
     
+    
+    
   
     
     
@@ -66,12 +68,9 @@ public class AudioManager : MonoBehaviour
         checkPointStinger = RuntimeManager.CreateInstance(checkPointStingerRef);
         bossInstance = RuntimeManager.CreateInstance(bossRef);
 
-        //if (new PLAYBACK_STATE() == PLAYBACK_STATE.PLAYING)
-        {
-            //EventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-        
-        //IndoorMusic();
+      
+        // this music will play at start
+        IndoorMusic();
     }
 
     // Update is called once per frame
@@ -116,19 +115,32 @@ public class AudioManager : MonoBehaviour
     {
         //Outdoor music stops and Indoor music starts
         outdoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
-        indoorMusicInstance.start();
+        
+        
+        indoorMusicInstance.getPlaybackState(out PLAYBACK_STATE state);
+        if (state == PLAYBACK_STATE.STOPPED)
+        {
+           indoorMusicInstance.start(); 
+        }
+        
     }
 
     public void OutdoorMusic()
     {
         indoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
-        outdoorMusicInstance.start();
+        
+        
+        outdoorMusicInstance.getPlaybackState(out PLAYBACK_STATE state);
+        if (state == PLAYBACK_STATE.STOPPED)
+        { 
+            outdoorMusicInstance.start();
+        }
     }
 
 
     public void CheckPointStinger()
     {
-        RuntimeManager.PlayOneShot(checkPointStingerRef);
+        //RuntimeManager.PlayOneShot(checkPointStingerRef);
     }
 
 
