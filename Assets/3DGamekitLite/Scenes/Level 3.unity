@@ -1680,6 +1680,74 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1368458396}
   m_SourcePrefab: {fileID: 100100000, guid: cf5c497dab271a94ea67c68a4ff17901, type: 3}
+--- !u!1001 &194941614
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4068412509086229942, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_Name
+      value: AudioManager Spawn
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -15.61368
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.10807
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4619871662356598017, guid: a4db6b1c438dc4f14abfc4fbfff83d8d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a4db6b1c438dc4f14abfc4fbfff83d8d, type: 3}
 --- !u!1 &201117727 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1755921150996534, guid: eca4408213f13ec4db2c1c2beb00c191,
@@ -525743,7 +525811,6 @@ MonoBehaviour:
     m_Bits: 512
   disableOnEnter: 1
   collider: {fileID: 960894078}
-  clip: {fileID: 0}
   dataSettings:
     dataTag: 11d41132-2472-428a-afe6-65c7a28aa60e
     persistenceType: 3
@@ -1023465,15 +1023532,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4405054866690174, guid: 1fac0dae54de3224181696b709bb4d66, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 22.840012
       objectReference: {fileID: 0}
     - target: {fileID: 4405054866690174, guid: 1fac0dae54de3224181696b709bb4d66, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8800001
+      value: -6.9929976
       objectReference: {fileID: 0}
     - target: {fileID: 4405054866690174, guid: 1fac0dae54de3224181696b709bb4d66, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4
+      value: 62.059998
       objectReference: {fileID: 0}
     - target: {fileID: 4405054866690174, guid: 1fac0dae54de3224181696b709bb4d66, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1031965,7 +1032032,7 @@ RenderTexture:
   m_TextureSettings:
     serializedVersion: 2
     m_FilterMode: 1
-    m_Aniso: 1
+    m_Aniso: 0
     m_MipBias: 0
     m_WrapU: 1
     m_WrapV: 1
@@ -1034647,6 +1034714,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 194941614}
   - {fileID: 1016837053}
   - {fileID: 2066476187}
   - {fileID: 157977517}

@@ -158,7 +158,13 @@ public class AudioManager : MonoBehaviour
     public void PlayBoss()
     {
         //play boss music variable
-        bossInstance.start();
+        bossInstance.getPlaybackState(out PLAYBACK_STATE state);
+        if (state == PLAYBACK_STATE.STOPPED)
+        { 
+            bossInstance.start();
+        }
+        
+     
     }
     
     public void IncrementBossStage()
@@ -173,4 +179,7 @@ public class AudioManager : MonoBehaviour
     {
         bossStageValue = 0;
     }
+
+ 
+    
 }

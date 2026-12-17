@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -136,6 +137,7 @@ namespace Gamekit3D
         public void Die()
         {
             m_EnemyController.animator.SetTrigger(hashDeathParam);
+            RuntimeManager.StudioSystem.setParameterByName("VictoryMusic", 1f);
         }
 
         public void ActivateShield()
@@ -143,12 +145,14 @@ namespace Gamekit3D
             shield.SetActive(true);
             m_ShieldActivationTime = 3.0f;
             m_Damageable.SetColliderState(false);
+            RuntimeManager.StudioSystem.setParameterByName("BossShield", 1f);
         }
 
         public void DeactivateShield()
         {
             shield.SetActive(false);
             m_Damageable.SetColliderState(true);
+            RuntimeManager.StudioSystem.setParameterByName("BossShield", 0f);
         }
 
         public void ReturnVulnerable()

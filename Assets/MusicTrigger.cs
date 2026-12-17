@@ -9,6 +9,7 @@ public enum ChooseEvent
 {
     Indoor,
     Outdoor,
+    Boss,
    
 }
 
@@ -26,33 +27,35 @@ public class MusicTrigger : MonoBehaviour
     public EventState eventState;
     public float parameterValue;
     [ParamRef] public string parameterName;
-    
+   
     public void OnTriggerEnter (Collider other)
     {
-        if (other.tag == "Player" && eventChoice  == ChooseEvent.Indoor)
+        if (other.tag == "Player")
         {
-            AudioManager.instance.IndoorMusic();
-        }
-        else if (other.tag == "Player" && eventChoice == ChooseEvent.Outdoor)
-        {
-            AudioManager.instance.OutdoorMusic();
-        }
-        else if (other.tag == "Player" && eventState == EventState.SetParameter)
-        {
-            RuntimeManager.StudioSystem.setParameterByName("Progress", parameterValue);
-        }
-      
+            if (eventState == EventState.SetParameter)
+            {
+                RuntimeManager.StudioSystem.setParameterByName(parameterName, parameterValue);
+            }
+            else if (eventState == EventState.Play)
+            {
+                if (eventChoice == ChooseEvent.Indoor)
+                {
+                    AudioManager.instance.IndoorMusic();
+                }
+                else if (eventChoice == ChooseEvent.Outdoor)
+                {
+                    AudioManager.instance.OutdoorMusic();
+                }
+                else if (eventChoice == ChooseEvent.Boss)
+                {
+                    AudioManager.instance.PlayBoss();
+                }
+
+            }
             
-       
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-       
-        
+            
+        }
     }
     
     
-
-
 }

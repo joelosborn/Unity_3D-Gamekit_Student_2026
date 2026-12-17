@@ -46,11 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   combatRef:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1616521472
+      Data2: 1175311232
+      Data3: -1409774456
+      Data4: 947891179
+    Path: event:/Combat
   indoorMusicRef:
     Guid:
       Data1: -1250920913
@@ -58,3 +58,33 @@ MonoBehaviour:
       Data3: 1173620383
       Data4: -601489210
     Path: event:/Indoor
+  onDeathStingerRef:
+    Guid:
+      Data1: -387919648
+      Data2: 1082257379
+      Data3: -43796326
+      Data4: -270493299
+    Path: event:/DeathStinger
+  outdoorMusicRef:
+    Guid:
+      Data1: -306123492
+      Data2: 1180978021
+      Data3: 821223043
+      Data4: -223167349
+    Path: event:/Outdoor
+  checkPointStingerRef:
+    Guid:
+      Data1: -15918470
+      Data2: 1245225546
+      Data3: 1743186576
+      Data4: -1993137047
+    Path: event:/CheckPoint
+  bossRef:
+    Guid:
+      Data1: -765720078
+      Data2: 1268506441
+      Data3: -995865926
+      Data4: -517309824
+    Path: event:/Boss
+  bossStageValue: 0
+  bossParamName: BossStage
